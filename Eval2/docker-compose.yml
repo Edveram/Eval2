@@ -1,0 +1,24 @@
+services:
+  web:
+    build: ./app-php
+    
+    hostname: nube-web
+    container_name: nube-web
+    ports:
+      - "8080:80"
+      
+    depends_on:
+      - db
+  db:
+    image: mariadb:11
+    container_name: nube-db
+    environment:
+      MARIADB_DATABASE: empresa
+      MARIADB_USER: appuser
+      MARIADB_PASSWORD: apppass
+      MARIADB_ROOT_PASSWORD: apppass
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+volumes:
+  db_data:
